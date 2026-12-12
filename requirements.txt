@@ -1,0 +1,17 @@
+torch
+numpy
+pandas
+scipy
+scikit-learn
+rdkit
+selfies
+matplotlib
+seaborn
+tqdm
+pyyaml
+jupyter
+ipykernel
+requests
+h5py
+tensorboard
+pytest

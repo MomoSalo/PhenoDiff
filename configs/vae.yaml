@@ -1,0 +1,15 @@
+seed: 42
+
+model:
+  embedding_dim: 128
+  hidden_dim: 256
+  latent_dim: 64
+  word_dropout: 0.15
+
+training:
+  batch_size: 128
+  epochs: 30
+  learning_rate: 0.001
+  beta_max: 0.1
+  kl_warmup_epochs: 10
+  gradient_clip: 1.0

@@ -1,0 +1,20 @@
+seed: 42
+
+model:
+  latent_dim: 64
+  hidden_dim: 256
+  time_dim: 64
+  num_blocks: 3
+
+diffusion:
+  timesteps: 200
+  beta_start: 0.0005
+  beta_end: 0.1
+  residual_prediction: true
+
+training:
+  batch_size: 256
+  epochs: 40
+  learning_rate: 0.0003
+  gradient_clip: 1.0
+  num_threads: 4
