@@ -5,6 +5,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 
+
 class SinusoidalTimeEmbedding(nn.Module):
 
     def __init__(self, dim):
@@ -206,6 +207,45 @@ class GaussianDiffusion(nn.Module):
             predicted_noise,
             noise
         )
+        
+    @torch.no_grad()
+    def sample(self, n_samples, num_steps=100):
+
+        if num_steps < 1:
+            raise ValueError("num_steps must be positive")
+
+        device = next(self.parameters()).device
+
+        # Initial Gaussian noise
+        z = torch.randn(
+            n_samples,
+            self.model.latent_dim,
+            device=device
+        )
+
+        dt = 1.0 / num_steps
+
+        for step in range(num_steps):
+
+            t = torch.full(
+                (n_samples,),
+                step * dt,
+                device=device
+            )
+
+            # First velocity evaluation
+            k1 = self.model(z, t)
+
+            # Euler prediction
+            z_euler = z + dt * k1
+
+            # Second velocity evaluation
+            k2 = self.model(z_euler, t + dt)
+
+            # Heun correction
+            z = z + 0.5 * dt * (k1 + k2)
+
+        return z
 
     @torch.no_grad()
     def p_sample(self, z_t, t):
