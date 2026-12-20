@@ -7,7 +7,7 @@ import pandas as pd
 from tqdm import tqdm
 from torch.utils.data import DataLoader, TensorDataset
 
-from src.models.diffusion import VelocityPredictor, FlowMatching
+from src.models.flow_matching import VelocityPredictor, FlowMatching
 
 
 ROOT = Path(__file__).resolve().parents[1]
